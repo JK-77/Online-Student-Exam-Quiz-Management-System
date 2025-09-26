@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2 class="mb-3">Exams</h2>
+  {% if exams and exams|length %}
+    <div class="row g-3">
+      {% for e in exams %}
+        <div class="col-md-6">
+          <div class="card p-3 h-100">
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <h5 class="mb-1">{{ e.exam_id|replace('_',' ')|title }}</h5>
+                <div class="text-muted">Subject: {{ e.subject }}</div>
+                <div class="text-muted">Questions: {{ e.questions }}</div>
+              </div>
+              <a href="{{ url_for('main.quiz', exam_id=e.exam_id) }}" class="btn btn-primary">Start</a>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="hero text-center">
+      <h4>No exams yet</h4>
+      <p class="text-muted">Ask your admin to seed questions, then refresh this page.</p>
+    </div>
+  {% endif %}
+{% endblock %}

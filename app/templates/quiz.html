@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="quiz-header">
+    <h2 class="m-0">Quiz</h2>
+    <div class="flex-grow-1 mx-3">
+      <div class="progress">
+        <div class="progress-bar" role="progressbar" style="width: {{ (questions|length and 100) or 0 }}%"></div>
+      </div>
+    </div>
+  </div>
+  <form method="post" class="mt-3">
+    {% for q in questions %}
+      <div class="card p-3 mb-3">
+        <h5 class="mb-3">{{ loop.index }}. {{ q.text }}</h5>
+        {% for opt in q.options %}
+          {% set idx = loop.index %}
+          {% set checked = 'checked' if q.selected == opt else '' %}
+          <label class="option-row" for="{{ q.id }}-{{ idx }}">
+            <input class="form-check-input" type="radio" name="{{ q.id }}" id="{{ q.id }}-{{ idx }}" value="{{ opt }}" {{ checked }}>
+            <span>{{ opt }}</span>
+          </label>
+        {% endfor %}
+      </div>
+    {% endfor %}
+    <button type="submit" class="btn btn-success">Submit</button>
+  </form>
+{% endblock %}

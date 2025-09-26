@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Dashboard</h2>
+  <p class="text-muted">Your recent quiz results</p>
+
+  {% if results and results|length %}
+    <div class="table-responsive mb-4">
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Exam</th>
+            <th>Score</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in results %}
+            <tr>
+              <td>{{ r.exam|replace('_',' ')|title }}</td>
+              <td>{{ r.score }} / {{ r.total }}</td>
+              <td>{{ r.date }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="hero">
+      <h4>No results yet</h4>
+      <p class="text-muted">Take your first exam from the <a href="{{ url_for('main.exams') }}">Exams</a> page.</p>
+    </div>
+  {% endif %}
+
+  <div class="mt-4">
+    <h5>Subject-wise Average Score (%)</h5>
+    <canvas id="subjectChart" height="120"></canvas>
+  </div>
+
+  <div class="mt-4">
+    <h5>Neo4j Graph</h5>
+    <p class="text-muted">(Placeholder) You can include a generated screenshot or embed visualization later.</p>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script>
+    const labels = {{ chart_labels|tojson }};
+    const values = {{ chart_values|tojson }};
+    if (labels.length) {
+      const ctx = document.getElementById('subjectChart');
+      new Chart(ctx, {
+        type: 'bar',
+        data: { labels, datasets: [{ label: 'Average %', data: values, backgroundColor: '#45a29e' }] },
+        options: { scales: { y: { beginAtZero: true, max: 100 } } }
+      });
+    }
+  </script>
+{% endblock %}

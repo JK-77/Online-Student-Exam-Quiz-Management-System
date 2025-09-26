@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Admin Insights</h2>
+  <p class="text-muted">Live snapshots from MongoDB, Redis, Cassandra, and Neo4j.</p>
+
+  <div class="card p-3 mb-3">
+    <h5 class="mb-2">MongoDB: Users (first 5)</h5>
+    {% if users %}
+      <pre class="mb-0">{{ users | tojson(indent=2) }}</pre>
+    {% else %}
+      <div class="text-muted">No users found.</div>
+    {% endif %}
+  </div>
+
+  <div class="card p-3 mb-3">
+    <h5 class="mb-2">MongoDB: Exams & Question Counts</h5>
+    {% if q_stats %}
+      <table class="table">
+        <thead><tr><th>Exam</th><th>Subject</th><th>Questions</th></tr></thead>
+        <tbody>
+        {% for r in q_stats %}
+          <tr><td>{{ r.exam_id }}</td><td>{{ r.subject }}</td><td>{{ r.questions }}</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <div class="text-muted">No question stats yet.</div>
+    {% endif %}
+  </div>
+
+  <div class="card p-3 mb-3">
+    <h5 class="mb-2">Redis: Quiz Temp Keys</h5>
+    <pre class="mb-2">{{ redis_quiz_keys | tojson(indent=2) }}</pre>
+    <h6>Example Hash</h6>
+    {% if redis_first_hash %}
+      <div class="text-muted mb-1">{{ redis_first_hash.key }}</div>
+      <pre class="mb-0">{{ redis_first_hash.data | tojson(indent=2) }}</pre>
+    {% else %}
+      <div class="text-muted">No quiz hashes present.</div>
+    {% endif %}
+  </div>
+
+  <div class="card p-3 mb-3">
+    <h5 class="mb-2">Redis: Submission Lock Keys</h5>
+    <pre class="mb-0">{{ redis_lock_keys | tojson(indent=2) }}</pre>
+  </div>
+
+  <div class="card p-3 mb-3">
+    <h5 class="mb-2">Cassandra: Recent Results (20)</h5>
+    {% if cassandra_results %}
+      <table class="table">
+        <thead><tr><th>Student</th><th>Exam</th><th>Subject</th><th>Score</th><th>Date</th></tr></thead>
+        <tbody>
+          {% for r in cassandra_results %}
+            <tr>
+              <td>{{ r.student_id }}</td>
+              <td>{{ r.exam_id }}</td>
+              <td>{{ r.subject }}</td>
+              <td>{{ r.score }}/{{ r.total }}</td>
+              <td>{{ r.taken_at }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <div class="text-muted">No results yet.</div>
+    {% endif %}
+  </div>
+
+  <div class="card p-3">
+    <h5 class="mb-2">Neo4j: Summary</h5>
+    {% if neo_summary %}
+      <pre class="mb-0">{{ neo_summary | tojson(indent=2) }}</pre>
+    {% else %}
+      <div class="text-muted">No graph data yet.</div>
+    {% endif %}
+    <div class="mt-2">
+      <a class="btn btn-outline-light" href="http://localhost:7475" target="_blank">Open Neo4j Browser</a>
+    </div>
+  </div>
+{% endblock %}
